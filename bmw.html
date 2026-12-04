@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW — Sheer Driving Pleasure | Architectural Showcase</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter for German Editorial Precision -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0B',
+                        graphite: '#141416',
+                        platinum: '#F4F4F6',
+                        titanium: '#8E8E93',
+                        silverline: 'rgba(244, 244, 246, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- GSAP & ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* Base Monochromatic Styling & Scrollbar */
+        body {
+            background-color: #0A0A0B;
+            color: #F4F4F6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0A0A0B;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2C2C2E;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #48484A;
+        }
+
+        /* Subtle Architectural Grid Overlay */
+        .editorial-grid {
+            background-size: 64px 64px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        /* Custom Image Treatment for Deep Contrast */
+        .automotive-vignette {
+            background: radial-gradient(circle at 60% 45%, rgba(10, 10, 11, 0.15) 0%, rgba(10, 10, 11, 0.88) 75%, #0A0A0B 100%);
+        }
+
+        /* Hardware Acceleration for Smooth GSAP Transforms */
+        .will-change-transform {
+            will-change: transform, opacity;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-platinum selection:bg-platinum selection:text-obsidian">
+
+    <!-- FIXED GLASSMORPHIC TOP NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-obsidian/75 border-b border-silverline transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Minimalist BMW Emblem & Wordmark -->
+            <a href="#hero" class="flex items-center gap-3.5 group focus:outline-none">
+                <!-- Precision SVG BMW Roundel -->
+                <svg class="w-8 h-8 sm:w-9 sm:h-9 transition-transform duration-500 group-hover:rotate-45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="47" stroke="#F4F4F6" stroke-width="2.5" fill="#0A0A0B"/>
+                    <circle cx="50" cy="50" r="30" stroke="#F4F4F6" stroke-width="1.5"/>
+                    <!-- Top-Left & Bottom-Right Quadrants (Bavarian Blue Muted / Metallic Slate) -->
+                    <path d="M50 50 L50 20 A30 30 0 0 0 20 50 Z" fill="#1C69D4"/>
+                    <path d="M50 50 L50 80 A30 30 0 0 0 80 50 Z" fill="#1C69D4"/>
+                    <!-- Top-Right & Bottom-Left Quadrants (Platinum White) -->
+                    <path d="M50 50 L80 50 A30 30 0 0 0 50 20 Z" fill="#F4F4F6"/>
+                    <path d="M50 50 L20 50 A30 30 0 0 0 50 80 Z" fill="#F4F4F6"/>
+                    <line x1="20" y1="50" x2="80" y2="50" stroke="#0A0A0B" stroke-width="1.5"/>
+                    <line x1="50" y1="20" x2="50" y2="80" stroke="#0A0A0B" stroke-width="1.5"/>
+                </svg>
+                <div class="flex flex-col">
+                    <span class="font-display font-semibold tracking-[0.22em] text-sm text-platinum">BMW</span>
+                    <span class="text-[10px] tracking-[0.18em] text-titanium uppercase hidden sm:inline">Bayerische Motoren Werke</span>
+                </div>
+            </a>
+
+            <!-- Navigation Anchor Links -->
+            <nav class="hidden md:flex items-center gap-10 text-xs font-medium tracking-[0.16em] uppercase text-titanium">
+                <a href="#hero" class="hover:text-platinum transition-colors py-2">Overview</a>
+                <a href="#engineering" class="hover:text-platinum transition-colors py-2">Engineering</a>
+                <a href="#lineup" class="hover:text-platinum transition-colors py-2">The Lineup</a>
+                <a href="#philosophy" class="hover:text-platinum transition-colors py-2">Heritage</a>
+            </nav>
+
+            <!-- Technical Coordinate / Status Indicator -->
+            <div class="flex items-center gap-4">
+                <span class="hidden sm:inline-block text-[11px] font-mono tracking-widest text-titanium">48.1768° N, 11.5591° E</span>
+                <a href="#lineup" class="px-4 py-2 rounded-full border border-silverline text-xs font-medium tracking-wider uppercase text-platinum hover:bg-platinum hover:text-obsidian transition-all duration-300">
+                    Explore Models
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Progress Line -->
+        <div class="w-full h-[1px] bg-transparent">
+            <div id="scroll-progress" class="h-[1.5px] bg-platinum w-0 origin-left"></div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         SECTION 1: HERO PARALLAX (FULL VIEWPORT)
+         ===================================================================== -->
+    <section id="hero" class="relative w-full h-screen min-h-[680px] flex items-center overflow-hidden bg-obsidian">
+        <!-- Parallax Background Image Layer -->
+        <div id="hero-bg" class="absolute inset-0 w-full h-[120%] -top-[10%] will-change-transform">
+            <img 
+                src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=2400&q=85" 
+                onerror="this.onerror=null; this.src='https://placehold.co/2400x1400/0A0A0B/F4F4F6?text=BMW+M+SERIES+STUDIO';"
+                alt="BMW Dark Studio Architectural Silhouette" 
+                class="w-full h-full object-cover object-center scale-105 filter contrast-110 brightness-90"
+            >
+            <div class="absolute inset-0 automotive-vignette"></div>
+            <div class="absolute inset-0 editorial-grid opacity-60"></div>
+        </div>
+
+        <!-- Parallax Foreground Editorial Content -->
+        <div id="hero-content" class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 w-full pt-16 will-change-transform">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-3 mb-6 overflow-hidden">
+                    <span class="w-8 h-[1px] bg-titanium"></span>
+                    <span class="text-xs font-mono tracking-[0.25em] uppercase text-titanium">Munich • Precision Automotive Architecture</span>
+                </div>
+
+                <h1 class="font-display font-light text-4xl sm:text-6xl md:text-7xl lg:text-[84px] leading-[1.03] tracking-[-0.03em] text-platinum uppercase">
+                    Sheer<br>
+                    <span class="font-semibold">Driving</span><br>
+                    Pleasure.
+                </h1>
+
+                <p class="mt-6 sm:mt-8 text-sm sm:text-base md:text-lg text-titanium font-light max-w-xl leading-relaxed">
+                    Where sculptural restraint meets uncompromising mechanical balance. Engineered in Bavaria for those who appreciate purity of form and dynamic telemetry.
+                </p>
+
+                <!-- Minimalist Telemetry Metadata Strip -->
+                <div class="mt-10 pt-6 border-t border-silverline grid grid-cols-3 gap-6 max-w-lg">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.18em] text-titanium">Distribution</p>
+                        <p class="font-display text-lg sm:text-xl font-medium text-platinum mt-1">50 : 50</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.18em] text-titanium">Architecture</p>
+                        <p class="font-display text-lg sm:text-xl font-medium text-platinum mt-1">CLAR / M</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] uppercase tracking-[0.18em] text-titanium">Origin</p>
+                        <p class="font-display text-lg sm:text-xl font-medium text-platinum mt-1">Est. 1916</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Parallax Scroll Indicator -->
+        <div id="hero-scroll-cue" class="absolute bottom-8 left-6 sm:left-10 right-6 sm:right-10 max-w-7xl mx-auto flex items-center justify-between text-xs text-titanium z-10 will-change-transform">
+            <div class="flex items-center gap-3">
+                <div class="w-5 h-8 rounded-full border border-silverline flex items-start justify-center p-1.5">
+                    <div class="w-1 h-2 bg-platinum rounded-full animate-bounce"></div>
+                </div>
+                <span class="tracking-[0.2em] uppercase text-[11px]">Scroll to Dissect</span>
+            </div>
+            <span class="hidden sm:inline font-mono text-[11px] tracking-widest">01 / 03</span>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: PINNED SECTION — ENGINEERING & PRECISION
+         ===================================================================== -->
+    <section id="engineering" class="relative bg-obsidian border-t border-silverline">
+        <!-- Pinned Container Wrapper -->
+        <div id="engineering-pin" class="min-h-screen w-full flex items-center py-20 lg:py-0 overflow-hidden editorial-grid">
+            <div class="max-w-7xl mx-auto px-6 sm:px-10 w-full">
+                
+                <!-- Section Header -->
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 lg:mb-14 pb-6 border-b border-silverline">
+                    <div>
+                        <span class="text-xs font-mono tracking-[0.22em] uppercase text-titanium block mb-2">02 / Technical Anatomy</span>
+                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-platinum">
+                            Engineering &amp; <span class="font-semibold">Precision</span>
+                        </h2>
+                    </div>
+                    <!-- Pillar Progress Indicator -->
+                    <div class="mt-4 sm:mt-0 flex items-center gap-2">
+                        <span id="pillar-counter" class="font-mono text-xs tracking-widest text-platinum">PILLAR 01 / 03</span>
+                    </div>
+                </div>
+
+                <!-- Two-Column Layout: Left Fixed Studio Visual | Right Scroll-Triggered Pillars -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    
+                    <!-- Left Column: High-Resolution Fixed Studio Visual -->
+                    <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border border-silverline bg-graphite aspect-[16/10] shadow-2xl">
+                        <!-- Studio Visual 1 (Default / Chassis) -->
+                        <img 
+                            id="eng-img-1"
+                            src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1600&q=85" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/1600x1000/141416/F4F4F6?text=50:50+CHASSIS+BALANCE';"
+                            alt="BMW M4 Coupe Studio Side Profile" 
+                            class="eng-visual absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100"
+                        >
+                        <!-- Studio Visual 2 (Powertrain) -->
+                        <img 
+                            id="eng-img-2"
+                            src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?auto=format&fit=crop&w=1600&q=85" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/1600x1000/141416/F4F4F6?text=M+TWINPOWER+TURBO';"
+                            alt="BMW M Performance Detail" 
+                            class="eng-visual absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"
+                        >
+                        <!-- Studio Visual 3 (Aerodynamics) -->
+                        <img 
+                            id="eng-img-3"
+                            src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1600&q=85" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/1600x1000/141416/F4F4F6?text=AERODYNAMIC+SCULPTING';"
+                            alt="BMW Front Grille and Aerodynamics" 
+                            class="eng-visual absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-0"
+                        >
+
+                        <!-- Subtle Architectural Frame Overlay inside Image -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-obsidian/20 pointer-events-none"></div>
+                        <div class="absolute bottom-4 left-5 right-5 flex items-center justify-between text-[11px] font-mono tracking-widest text-titanium">
+                            <span id="eng-caption">CHASSIS TELEMETRY // AXIS BALANCE</span>
+                            <span>DIN 70020</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: 3 Engineering Pillars Stack (Revealed sequentially while pinned) -->
+                    <div class="lg:col-span-5 relative min-h-[290px] sm:min-h-[320px] flex items-center">
+                        
+                        <!-- Pillar 1 -->
+                        <article id="pillar-1" class="eng-pillar w-full p-7 sm:p-8 rounded-2xl bg-graphite/90 border border-silverline backdrop-blur-sm">
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="font-mono text-xs tracking-[0.2em] text-titanium">01 // DYNAMICS</span>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border border-silverline text-platinum">Kinematics</span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-medium text-platinum tracking-tight mb-4">
+                                50:50 Weight Distribution
+                            </h3>
+                            <p class="text-sm sm:text-base text-titanium font-light leading-relaxed mb-6">
+                                Near-perfect axle load equilibrium places the center of gravity low and central. Every steering input translates into neutral, predictable cornering without understeer intrusion.
+                            </p>
+                            <div class="pt-4 border-t border-silverline flex items-center justify-between text-xs font-mono text-platinum">
+                                <span>FRONT AXLE: 50.1%</span>
+                                <span>REAR AXLE: 49.9%</span>
+                            </div>
+                        </article>
+
+                        <!-- Pillar 2 -->
+                        <article id="pillar-2" class="eng-pillar absolute inset-0 w-full p-7 sm:p-8 rounded-2xl bg-graphite/90 border border-silverline backdrop-blur-sm opacity-0 translate-y-10 pointer-events-none flex flex-col justify-center">
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="font-mono text-xs tracking-[0.2em] text-titanium">02 // PROPULSION</span>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border border-silverline text-platinum">Powertrain</span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-medium text-platinum tracking-tight mb-4">
+                                M TwinPower Turbo &amp; eDrive
+                            </h3>
+                            <p class="text-sm sm:text-base text-titanium font-light leading-relaxed mb-6">
+                                High-revving inline-six architectures paired with fifth-generation BMW eDrive technology deliver instantaneous torque response across the entire rev band with zero lag.
+                            </p>
+                            <div class="pt-4 border-t border-silverline flex items-center justify-between text-xs font-mono text-platinum">
+                                <span>REDLINE: 7,200 RPM</span>
+                                <span>EFFICIENCY: GEN-5</span>
+                            </div>
+                        </article>
+
+                        <!-- Pillar 3 -->
+                        <article id="pillar-3" class="eng-pillar absolute inset-0 w-full p-7 sm:p-8 rounded-2xl bg-graphite/90 border border-silverline backdrop-blur-sm opacity-0 translate-y-10 pointer-events-none flex flex-col justify-center">
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="font-mono text-xs tracking-[0.2em] text-titanium">03 // FLUIDITY</span>
+                                <span class="px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider border border-silverline text-platinum">Wind Tunnel</span>
+                            </div>
+                            <h3 class="font-display text-2xl sm:text-3xl font-medium text-platinum tracking-tight mb-4">
+                                Aerodynamic Sculpting
+                            </h3>
+                            <p class="text-sm sm:text-base text-titanium font-light leading-relaxed mb-6">
+                                Every crease, Air Curtain intake, and carbon-fiber diffuser is calibrated in Munich’s aero-acoustic wind tunnel to channel airflow cleanly and generate high-speed downforce.
+                            </p>
+                            <div class="pt-4 border-t border-silverline flex items-center justify-between text-xs font-mono text-platinum">
+                                <span>DRAG COEFF: 0.24 Cd</span>
+                                <span>CFRP ROOF STRUCTURE</span>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: HORIZONTAL SCROLL — THE LINEUP
+         ===================================================================== -->
+    <section id="lineup" class="relative bg-graphite border-t border-silverline overflow-hidden">
+        <div id="horizontal-wrapper" class="h-screen w-full flex flex-col justify-center overflow-hidden">
+            
+            <!-- Fixed Top Header inside Horizontal Gallery -->
+            <div class="max-w-7xl mx-auto px-6 sm:px-10 w-full mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between">
+                <div>
+                    <span class="text-xs font-mono tracking-[0.22em] uppercase text-titanium block mb-2">03 / Curated Fleet</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-light tracking-tight text-platinum">
+                        The <span class="font-semibold">Lineup</span>
+                    </h2>
+                </div>
+                <div class="mt-3 sm:mt-0 flex items-center gap-4 text-xs font-mono text-titanium">
+                    <span>DRAG / SCROLL TO ADVANCE</span>
+                    <span class="w-12 h-[1px] bg-silverline"></span>
+                    <span id="lineup-index" class="text-platinum">01 — 04</span>
+                </div>
+            </div>
+
+            <!-- Horizontal Track Container -->
+            <div id="horizontal-track" class="flex items-stretch gap-6 sm:gap-8 px-6 sm:px-10 will-change-transform" style="width: max-content;">
+                
+                <!-- CARD 01: BMW M3 Competition -->
+                <article class="lineup-card group w-[85vw] sm:w-[540px] lg:w-[620px] rounded-2xl bg-obsidian border border-silverline overflow-hidden flex flex-col justify-between transition-colors duration-500 hover:border-platinum/40">
+                    <div class="relative aspect-[16/9] overflow-hidden bg-graphite">
+                        <img 
+                            src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1400&q=85" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/1400x780/0A0A0B/F4F4F6?text=BMW+M3+COMPETITION';"
+                            alt="BMW M3 Competition" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-silverline text-[11px] font-mono tracking-widest text-platinum">
+                            G80 // M SERIES
+                        </span>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-4">
+                                <h3 class="font-display text-2xl sm:text-3xl font-medium text-platinum tracking-tight">BMW M3 Competition</h3>
+                                <span class="font-mono text-xs text-titanium">M xDrive</span>
+                            </div>
+                            <p class="mt-2.5 text-sm text-titanium font-light leading-relaxed">
+                                The benchmark four-door high-performance sedan. Combining everyday grand-touring composure with track-calibrated M TwinPower Turbo precision.
+                            </p>
+                        </div>
+
+                        <!-- Telemetry Grid -->
+                        <div class="mt-6 pt-5 border-t border-silverline grid grid-cols-3 gap-4">
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">0–100 km/h</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">3.5 s</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">Output</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">510 hp</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">Drivetrain</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">AWD / 2WD</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CARD 02: BMW i7 M70 -->
+                <article class="lineup-card group w-[85vw] sm:w-[540px] lg:w-[620px] rounded-2xl bg-obsidian border border-silverline overflow-hidden flex flex-col justify-between transition-colors duration-500 hover:border-platinum/40">
+                    <div class="relative aspect-[16/9] overflow-hidden bg-graphite">
+                        <img 
+                            src="https://images.unsplash.com/photo-1556189250-72ba954cfc2b?auto=format&fit=crop&w=1400&q=85" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/1400x780/0A0A0B/F4F4F6?text=BMW+i7+M70+xDRIVE';"
+                            alt="BMW i7 M70 Luxury Flagship" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-silverline text-[11px] font-mono tracking-widest text-platinum">
+                            G70 // ALL-ELECTRIC FLAGSHIP
+                        </span>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-4">
+                                <h3 class="font-display text-2xl sm:text-3xl font-medium text-platinum tracking-tight">BMW i7 M70</h3>
+                                <span class="font-mono text-xs text-titanium">Dual eDrive</span>
+                            </div>
+                            <p class="mt-2.5 text-sm text-titanium font-light leading-relaxed">
+                                Silent architectural luxury propelled by BMW’s most powerful all-electric drive system. Executive lounge serenity meets effortless acceleration.
+                            </p>
+                        </div>
+
+                        <!-- Telemetry Grid -->
+                        <div class="mt-6 pt-5 border-t border-silverline grid grid-cols-3 gap-4">
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">0–100 km/h</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">3.7 s</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">Output</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">650 hp</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">Torque</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">1,100 Nm</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CARD 03: BMW M4 CS -->
+                <article class="lineup-card group w-[85vw] sm:w-[540px] lg:w-[620px] rounded-2xl bg-obsidian border border-silverline overflow-hidden flex flex-col justify-between transition-colors duration-500 hover:border-platinum/40">
+                    <div class="relative aspect-[16/9] overflow-hidden bg-graphite">
+                        <img 
+                            src="https://images.unsplash.com/photo-1607853554439-0069ec0f29b6?auto=format&fit=crop&w=1400&q=85" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/1400x780/0A0A0B/F4F4F6?text=BMW+M4+CS';"
+                            alt="BMW M4 CS Coupe" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-silverline text-[11px] font-mono tracking-widest text-platinum">
+                            G82 // COMPETITION SPORT
+                        </span>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-4">
+                                <h3 class="font-display text-2xl sm:text-3xl font-medium text-platinum tracking-tight">BMW M4 CS</h3>
+                                <span class="font-mono text-xs text-titanium">Lightweight CFRP</span>
+                            </div>
+                            <p class="mt-2.5 text-sm text-titanium font-light leading-relaxed">
+                                Honed on the Nürburgring Nordschleife. Extensive carbon-fiber reinforced plastic components reduce mass while sharpening bespoke suspension kinematics.
+                            </p>
+                        </div>
+
+                        <!-- Telemetry Grid -->
+                        <div class="mt-6 pt-5 border-t border-silverline grid grid-cols-3 gap-4">
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">0–100 km/h</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">3.4 s</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">Output</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">550 hp</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">Top Speed</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">302 km/h</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- CARD 04: BMW 3.0 CSL -->
+                <article class="lineup-card group w-[85vw] sm:w-[540px] lg:w-[620px] rounded-2xl bg-obsidian border border-silverline overflow-hidden flex flex-col justify-between transition-colors duration-500 hover:border-platinum/40">
+                    <div class="relative aspect-[16/9] overflow-hidden bg-graphite">
+                        <img 
+                            src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1400&q=85" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/1400x780/0A0A0B/F4F4F6?text=BMW+3.0+CSL+COACHBUILT';"
+                            alt="BMW 3.0 CSL Heritage Collector" 
+                            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-obsidian/80 backdrop-blur-md border border-silverline text-[11px] font-mono tracking-widest text-platinum">
+                            LIMITED // 50 UNITS WORLDWIDE
+                        </span>
+                    </div>
+
+                    <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-4">
+                                <h3 class="font-display text-2xl sm:text-3xl font-medium text-platinum tracking-tight">BMW 3.0 CSL</h3>
+                                <span class="font-mono text-xs text-titanium">6-Speed Manual</span>
+                            </div>
+                            <p class="mt-2.5 text-sm text-titanium font-light leading-relaxed">
+                                A hand-crafted homage to five decades of BMW M heritage. Rear-wheel drive purity paired with the most powerful straight-six ever fitted to a road-legal M car.
+                            </p>
+                        </div>
+
+                        <!-- Telemetry Grid -->
+                        <div class="mt-6 pt-5 border-t border-silverline grid grid-cols-3 gap-4">
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">Transmission</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">6-MT RWD</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">Output</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">560 hp</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] font-mono uppercase tracking-widest text-titanium">Power/Weight</span>
+                                <span class="font-display text-base sm:text-lg font-medium text-platinum mt-0.5 block">2.9 kg/hp</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: EDITORIAL PHILOSOPHY & FOOTER
+         ===================================================================== -->
+    <section id="philosophy" class="bg-obsidian border-t border-silverline py-24 sm:py-32">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-mono tracking-[0.22em] uppercase text-titanium block mb-3">04 / Design Ethos</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-light text-platinum tracking-tight leading-tight">
+                        Form follows <span class="font-semibold">function</span>, perfected in silence.
+                    </h2>
+                </div>
+                <div class="lg:col-span-7 space-y-6 text-titanium font-light text-base sm:text-lg leading-relaxed">
+                    <p>
+                        True automotive luxury requires no theatrical excess. From the driver-oriented cockpit geometry introduced in 1975 to the iconic Hofmeister kink, every proportion serves clarity, visibility, and visceral connection to the road.
+                    </p>
+                    <div class="pt-6 border-t border-silverline grid grid-cols-2 sm:grid-cols-3 gap-6 text-xs font-mono">
+                        <div>
+                            <span class="text-titanium block mb-1">HEADQUARTERS</span>
+                            <span class="text-platinum">Petuelring 130, Munich</span>
+                        </div>
+                        <div>
+                            <span class="text-titanium block mb-1">PROVING GROUND</span>
+                            <span class="text-platinum">Nürburgring / Miramas</span>
+                        </div>
+                        <div>
+                            <span class="text-titanium block mb-1">DESIGN STUDIO</span>
+                            <span class="text-platinum">BMW Group Design</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-obsidian border-t border-silverline py-12">
+        <div class="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-titanium">
+            <div class="flex items-center gap-3">
+                <span class="font-display font-semibold tracking-[0.2em] text-platinum">BMW</span>
+                <span class="text-silverline">|</span>
+                <span>Sheer Driving Pleasure</span>
+            </div>
+            <p class="font-mono text-[11px] tracking-wider">
+                EDITORIAL CONCEPT SHOWCASE &bull; MUNICH ENGINEERING ARCHIVE
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         GSAP & SCROLLTRIGGER CHOREOGRAPHY
+         ===================================================================== -->
+    <script>
+        window.addEventListener('load', () => {
+            try {
+                gsap.registerPlugin(ScrollTrigger);
+
+                // -------------------------------------------------------------
+                // 0. TOP SCROLL PROGRESS BAR
+                // -------------------------------------------------------------
+                gsap.to('#scroll-progress', {
+                    width: '100%',
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: document.body,
+                        start: 'top top',
+                        end: 'bottom bottom',
+                        scrub: 0.2
+                    }
+                });
+
+                // -------------------------------------------------------------
+                // 1. HERO PARALLAX MECHANIC
+                // -------------------------------------------------------------
+                const heroTl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: '#hero',
+                        start: 'top top',
+                        end: 'bottom top',
+                        scrub: true
+                    }
+                });
+
+                // Background moves slower (depth illusion)
+                heroTl.to('#hero-bg', {
+                    yPercent: 18,
+                    scale: 1.08,
+                    ease: 'none'
+                }, 0);
+
+                // Foreground headline rises faster and fades subtly
+                heroTl.to('#hero-content', {
+                    yPercent: -22,
+                    opacity: 0.15,
+                    ease: 'none'
+                }, 0);
+
+                // Scroll indicator fades out early
+                heroTl.to('#hero-scroll-cue', {
+                    opacity: 0,
+                    y: -15,
+                    ease: 'none'
+                }, 0);
+
+                // -------------------------------------------------------------
+                // 2. PINNED SECTION: ENGINEERING & PRECISION
+                // -------------------------------------------------------------
+                const pillars = [
+                    document.getElementById('pillar-1'),
+                    document.getElementById('pillar-2'),
+                    document.getElementById('pillar-3')
+                ];
+                const visuals = [
+                    document.getElementById('eng-img-1'),
+                    document.getElementById('eng-img-2'),
+                    document.getElementById('eng-img-3')
+                ];
+                const captions = [
+                    'CHASSIS TELEMETRY // AXIS BALANCE',
+                    'POWERTRAIN // M TWINPOWER & eDRIVE',
+                    'WIND TUNNEL // AERO SCULPTING'
+                ];
+                const counterEl = document.getElementById('pillar-counter');
+                const captionEl = document.getElementById('eng-caption');
+
+                // Create scrubbed pinned timeline across 3 engineering states
+                const pinTl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: '#engineering',
+                        start: 'top top',
+                        end: '+=240%', // Smooth scroll distance while pinned
+                        pin: '#engineering-pin',
+                        scrub: 0.6,
+                        anticipatePin: 1,
+                        onUpdate: (self) => {
+                            const p = self.progress;
+                            let activeIdx = 0;
+                            if (p >= 0.66) activeIdx = 2;
+                            else if (p >= 0.33) activeIdx = 1;
+
+                            if (counterEl) counterEl.textContent = `PILLAR 0${activeIdx + 1} / 03`;
+                            if (captionEl) captionEl.textContent = captions[activeIdx];
+
+                            visuals.forEach((img, idx) => {
+                                if (img) img.style.opacity = idx === activeIdx ? '1' : '0';
+                            });
+                        }
+                    }
+                });
+
+                // Transition Pillar 1 -> Pillar 2
+                pinTl
+                    .to(pillars[0], { opacity: 0, y: -30, duration: 1, ease: 'power2.inOut' }, 0.5)
+                    .fromTo(pillars[1], 
+                        { opacity: 0, y: 40 }, 
+                        { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 
+                        1.0
+                    )
+                    // Hold Pillar 2 briefly, then Transition Pillar 2 -> Pillar 3
+                    .to(pillars[1], { opacity: 0, y: -30, duration: 1, ease: 'power2.inOut' }, 2.3)
+                    .fromTo(pillars[2], 
+                        { opacity: 0, y: 40 }, 
+                        { opacity: 1, y: 0, duration: 1, ease: 'power2.out' }, 
+                        2.8
+                    )
+                    .to({}, { duration: 0.6 }); // Buffer hold at the end
+
+                // -------------------------------------------------------------
+                // 3. HORIZONTAL SCROLL: THE LINEUP
+                // -------------------------------------------------------------
+                const horizontalTrack = document.getElementById('horizontal-track');
+                const lineupIndexEl = document.getElementById('lineup-index');
+
+                // Calculate exact horizontal travel distance dynamically
+                function getScrollAmount() {
+                    const trackWidth = horizontalTrack.scrollWidth;
+                    return -(trackWidth - window.innerWidth + (window.innerWidth < 640 ? 48 : 80));
+                }
+
+                gsap.to(horizontalTrack, {
+                    x: getScrollAmount,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: '#lineup',
+                        start: 'top top',
+                        end: () => `+=${Math.abs(getScrollAmount())}`,
+                        pin: '#horizontal-wrapper',
+                        scrub: 0.7,
+                        invalidateOnRefresh: true,
+                        anticipatePin: 1,
+                        onUpdate: (self) => {
+                            const cardNum = Math.min(4, Math.floor(self.progress * 4) + 1);
+                            if (lineupIndexEl) {
+                                lineupIndexEl.textContent = `0${cardNum} — 04`;
+                            }
+                        }
+                    }
+                });
+
+            } catch (error) {
+                console.error('ScrollTrigger initialization error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
